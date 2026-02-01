@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include "tarasaur.h"
+#include <stdbool.h>
 
 #define OPTIONS "xctTVf:hv"
 /*Usage: tarasaur -[cxtTVf:vh] archive-file file...
@@ -22,12 +23,16 @@
 //-cccccccccccccccccccccccccc -f -x 
 int main(int argc, char *argv[])
 {
-	tarasaur_action_t option;
+	tarasaur_action_t option = ACTION_NONE;
 	char * file = NULL;	
+	bool verbose = false;
+	int iarch = STDIN_FILENO;
+	char * readin = "stdin";
+
 
 	{
 		int opt = 0;
-		while((opt = getopt(argc, argv, OPTIONS)) != 1)
+		while((opt = getopt(argc, argv, OPTIONS)) != -1)
 		{
 			switch(opt){
 				case 'x':
@@ -45,6 +50,9 @@ int main(int argc, char *argv[])
 				case 'V':
 					option = ACTION_VALIDATE ;
 					break;
+				case 'v':
+					verbose = true;
+					break;
 				case 'f':
 					file = optarg;	
 					break;
@@ -60,19 +68,87 @@ int main(int argc, char *argv[])
 							"\t-h\t\tshow help text\n");
 					return 0;
 					break;
-				case 'v':
-					break;
 			}
 
 		}
 
 	}
 
-	if(option)
+	if(option == ACTION_TOC_SHORT)
+	{
+		if(file != NULL)
+		{
+			iarch = open(file, O_RDONLY);
+			if(iarch< 0)
+			{
+				fprintf(stderr, "Failed to read anything\n");
+				exit(EXIT_FAILURE);
+			}
+			readin = file;
+		}
+		printf("Reading archive from %s\n", readin);
+		printf("Table of contents from the tarannosaurus from %s with 3 members\n", readin);
+		for(int i = 0; i < 3; ++i){
+			printf("\tfile name: %s\n", readin);
+		}
+
 		return 0;
+
+	}
 	if(file)
+		return 0;
+	if(verbose)
 		return 0;
 
 	return EXIT_SUCCESS;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
