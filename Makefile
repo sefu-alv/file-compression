@@ -9,10 +9,10 @@ PROGS = $(PROGRAM) $(PROGRAM2) $(PROGRAM3) $(PROGRAM4)
 INCLUDES = tarasaur.h
 all: $(PROGS)
 
-$$(PROGRAM): $(PROGRAM).o
-	$(COMP) $(FLAGS) $(DEBUG) -o $@ $^
+$(PROGRAM): $(PROGRAM).o
+	$(COMP) $(FLAGS) $(DEBUG) -o $@ $^ -lz
 
-$(PROGRAM).o: $(PROGRAM).c $(INCLUDES)
+$PROGRAM).o: $(PROGRAM).c $(INCLUDES)
 	$(COMP) $(FLAGS) $(DEBUG) -c $<
 
 clean cls:
